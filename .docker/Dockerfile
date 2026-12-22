@@ -1,4 +1,4 @@
-FROM php:8.5-fpm-alpine AS base
+FROM php:8.6-fpm-alpine AS base
 
 ARG HOST_USER_ID=1000
 ARG HOST_GROUP_ID=1000
@@ -34,7 +34,7 @@ RUN apk add --no-cache \
 
 # Install php extensions
 RUN chmod +x /usr/local/bin/install-php-extensions && \
-    install-php-extensions redis imagick bcmath calendar exif gd intl pdo_mysql pcntl soap zip opcache
+    install-php-extensions mbstring bcmath calendar exif gd intl pdo_mysql pcntl soap zip opcache
 
 # Copy
 COPY .docker/php/conf.d/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
