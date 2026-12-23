@@ -16,5 +16,8 @@
     },
     "dependencies": {
         "ckeditor5": "^48.5.3"
+    },
+    "overrides": {
+        "es-toolkit": "^1.53.1"
     }
 }
